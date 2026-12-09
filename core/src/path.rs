@@ -450,6 +450,14 @@ pub struct PathBuf {
     len: usize,
 }
 
+#[cfg(feature = "zeroize")]
+impl zeroize::Zeroize for PathBuf {
+    fn zeroize(&mut self) {
+        self.len = 1;
+        self.buf.zeroize();
+    }
+}
+
 /// # Safety
 /// `s` must point to valid memory; `s` will be treated as a null terminated string
 const unsafe fn strlen(mut s: *const c_char) -> usize {
@@ -922,5 +930,19 @@ mod tests {
             ])
         );
         assert!(set.remove(path!("/other")));
+    }
+
+    #[cfg(feature = "zeroize")]
+    #[test]
+    fn pathbuf_zeroize() {
+        use zeroize::Zeroize;
+        let mut pathbuf = PathBuf::new();
+        assert_eq!(&*pathbuf, path!(""));
+        pathbuf.zeroize();
+        assert_eq!(&*pathbuf, path!(""));
+        let mut pathbuf = PathBuf::from(path!("/some/path"));
+        assert_eq!(&*pathbuf, path!("/some/path"));
+        pathbuf.zeroize();
+        assert_eq!(&*pathbuf, path!(""));
     }
 }

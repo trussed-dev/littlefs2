@@ -19,6 +19,7 @@ heapless08 = { package = "heapless", version = "0.8", optional = true }
 heapless09 = { package = "heapless", version = "0.9", optional = true }
 serde = { version = "1", default-features = false, features = ["derive"], optional = true }
 defmt = { version = "1", optional = true }
+zeroize = { version = "1.8.2", features = ["derive"], optional = true }
 
 [features]
 heapless-bytes03 = ["dep:heapless-bytes03"]
@@ -30,3 +31,4 @@ heapless09 = ["dep:heapless09"]
 serde = ["dep:serde"]
 debug-error = []
 defmt = ["dep:defmt"]
+zeroize = ["dep:zeroize"]
