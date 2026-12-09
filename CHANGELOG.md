@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
--
+- Bumped MSRV to 1.88.
 
 ## [v0.8.1](https://github.com/trussed-dev/littlefs2/releases/tag/0.8.1) - 2026-08-08
 

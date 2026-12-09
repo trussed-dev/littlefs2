@@ -103,6 +103,6 @@ jobs:
         # do not enable heapless09 and debug-error features as they require a newer Rust version
         run: cargo build --package littlefs2-core --features heapless-bytes03,heapless-bytes04,heapless07,heapless08,serde
       - name: Install Rust toolchain for littlefs2
-        run: rustup override set 1.87
+        run: rustup override set 1.88
       - name: Build littlefs2
         run: cargo build --package littlefs2 --all-features
