@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+## [v0.1.4](https://github.com/trussed-dev/littlefs2/releases/tag/core-0.1.4) - 2026-12-10
+
 - `PathBuf` and `Path`: implement `Hash`.
 - `PathBuf`: implement `Zeroize`.
 
