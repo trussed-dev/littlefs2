@@ -31,6 +31,7 @@ bitflags! {
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "zeroize", derive(zeroize::Zeroize))]
 pub enum FileType {
     File,
     Dir,
@@ -50,6 +51,7 @@ impl FileType {
 #[derive(Clone, Debug, Eq, PartialEq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "zeroize", derive(zeroize::Zeroize))]
 pub struct Metadata {
     file_type: FileType,
     size: usize,
@@ -114,6 +116,7 @@ impl<'a> Attribute<'a> {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "zeroize", derive(zeroize::Zeroize))]
 pub struct DirEntry {
     file_name: PathBuf,
     metadata: Metadata,
